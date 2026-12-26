@@ -49,7 +49,16 @@ npm start
 - **Input device:** on Linux, the input called "Monitor of …" is your system audio.
 - **System audio:** in Chrome, share a tab and tick "Share tab audio".
 
-Press **H** to hide or show the panel.
+### Keyboard
+
+| Key | Action |
+| --- | --- |
+| H | Hide or show the panel |
+| Space | Pause or resume file playback |
+| Left / Right arrow | Previous / next available effect (wraps at the ends) |
+| 1–9 | Select the effect with that list number, if available |
+
+Shortcuts leave input fields, dropdowns and editable text alone.
 
 ## Write your own effect
 
