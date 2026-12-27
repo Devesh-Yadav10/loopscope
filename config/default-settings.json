@@ -4,5 +4,6 @@
   "source": "system",
   "inputDeviceId": "",
   "sensitivity": 1,
+  "showFps": false,
   "effects": {}
 }
