@@ -10,6 +10,7 @@
     <main id="stage">
       <canvas id="c2d" aria-label="Visualizer"></canvas>
       <canvas id="cgl" hidden aria-hidden="true"></canvas>
+      <div id="fps" hidden aria-hidden="true">0 FPS</div>
     </main>
 
     <!-- start screen -->
@@ -88,6 +89,7 @@
         <label class="engraved slider-label">Gain <output id="sens-out"></output>
           <input id="sensitivity" type="range" min="0.25" max="3" step="0.05" />
         </label>
+        <label class="fps-toggle"><input id="show-fps" type="checkbox" /> Show FPS</label>
       </div>
       <p id="error" class="error" role="alert" hidden></p>
     </aside>

@@ -7,6 +7,7 @@ import { loadSettings, getSettings, updateSettings, updateEffectSetting } from "
 import { handlePanelShortcut } from "./core/keyboard.js";
 import { updateCurrentEffect, updatePlayerStatus } from "./core/accessibility.js";
 import { makeDeckDraggable } from "./core/deck-position.js";
+import { updateFpsDisplay } from "./core/fps-display.js";
 
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -230,6 +231,13 @@ function buildPanel() {
     $("sens-out").textContent = `${v.toFixed(2)}×`;
     updateSettings({ sensitivity: v });
   };
+  $("show-fps").checked = s.showFps === true;
+  updateFpsDisplay($("fps"), loop.fps, $("show-fps").checked);
+  $("show-fps").onchange = () => {
+    const enabled = $("show-fps").checked;
+    updateSettings({ showFps: enabled });
+    updateFpsDisplay($("fps"), loop.fps, enabled);
+  };
   $("prev").onclick = () => state.source?.player?.previous();
   $("next").onclick = () => state.source?.player?.next();
   $("play").onclick = () => state.source?.player?.toggle();
@@ -249,6 +257,7 @@ function buildPanel() {
 // the deck's LCD: tempo, a small pixel spectrum, level LEDs and a scrolling line
 const lcdPeaks = new Float32Array(25);
 function updateMeter() {
+  updateFpsDisplay($("fps"), loop.fps, getSettings().showFps === true);
   const f = loop.lastFrame;
   if (f && !$("panel").hidden) {
     $("m-bpm").textContent = f.bpm ? String(f.bpm).padStart(3, "0") : "---";
