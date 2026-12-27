@@ -6,6 +6,8 @@ export function handlePanelShortcut(event, togglePanel, player, effectNavigation
 
   if (event.key === "h" || event.key === "H") {
     togglePanel();
+  } else if (event.key === "f" || event.key === "F") {
+    if (!effectNavigation.startScreenVisible) effectNavigation.toggleFullscreen?.();
   } else if (event.key === " " && player && !target?.closest?.("button, a, summary, [role=button]")) {
     event.preventDefault();
     player.toggle();

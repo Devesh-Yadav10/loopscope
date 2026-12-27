@@ -211,6 +211,24 @@ function togglePanel(show = $("panel").hidden) {
   refreshDeckPosition();
 }
 
+function toggleFullscreen() {
+  const done = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+  done.catch((err) => showError(err.message));
+}
+
+// hide the deck in fullscreen and put it back as it was afterwards (also when leaving with Esc)
+let panelBeforeFullscreen = null;
+function onFullscreenChange() {
+  if (!$("start").hidden) return;
+  if (document.fullscreenElement) {
+    panelBeforeFullscreen = !$("panel").hidden;
+    togglePanel(false);
+  } else if (panelBeforeFullscreen !== null) {
+    togglePanel(panelBeforeFullscreen);
+    panelBeforeFullscreen = null;
+  }
+}
+
 function buildPanel() {
   const s = getSettings();
   $("source").replaceChildren(...sourceKinds().map((k) => new Option(SOURCES[k], k)));
@@ -251,7 +269,10 @@ function buildPanel() {
     selectedEffectId: getSettings().effect,
     selectEffect,
     startScreenVisible: !$("start").hidden,
+    toggleFullscreen,
   }));
+  $("stage").ondblclick = toggleFullscreen;
+  document.addEventListener("fullscreenchange", onFullscreenChange);
 }
 
 // the deck's LCD: tempo, a small pixel spectrum, level LEDs and a scrolling line

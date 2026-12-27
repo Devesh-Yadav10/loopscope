@@ -54,6 +54,22 @@ test("plain H toggles the deck once", () => {
   assert.deepEqual(dispatch("x"), []);
 });
 
+test("plain F toggles fullscreen, but not on the start screen, with modifiers, on repeat or while typing", () => {
+  const press = (key, { startScreenVisible = false, ...extra } = {}) => {
+    let count = 0;
+    handlePanelShortcut({ key, target: { closest: () => null }, ...extra }, () => {}, null, {
+      startScreenVisible,
+      toggleFullscreen: () => count++,
+    });
+    return count;
+  };
+  assert.equal(press("f"), 1);
+  assert.equal(press("F"), 1);
+  assert.equal(press("f", { startScreenVisible: true }), 0);
+  for (const flag of ["ctrlKey", "metaKey", "altKey", "repeat"]) assert.equal(press("f", { [flag]: true }), 0, flag);
+  assert.equal(press("f", { target: { closest: () => ({}) } }), 0);
+});
+
 test("arrows navigate loaded effects, skip broken entries and wrap", () => {
   const effects = [
     { id: "one", effect: {} },
